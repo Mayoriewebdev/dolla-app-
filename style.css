@@ -1,0 +1,91 @@
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main Screen */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Splash Screen */
+.splash-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Static Background */
+.background-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+}
+
+/* Logo Position */
+.logo-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: logoMovement 3s ease-in-out infinite;
+}
+
+/* Logo Image */
+.logo-image {
+    width: 180px;
+    max-width: 55vw;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Logo Animation */
+@keyframes logoMovement {
+
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.04);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* Mobile Screen */
+@media (max-width: 600px) {
+
+    .logo-image {
+        width: 150px;
+    }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .logo-container {
+        animation: none;
+    }
+}
